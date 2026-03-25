@@ -1111,7 +1111,7 @@ export default function UNYKAHome() {
 
             <motion.h1 variants={fadeInUp} className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
               Tu hogar modular
-              <span className="block bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">desde 9.999€</span>
+              <span className="block bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">desde 12.500€</span>
             </motion.h1>
 
             <motion.p variants={fadeInUp} className="text-xl text-slate-400 max-w-2xl mx-auto">
@@ -1129,7 +1129,7 @@ export default function UNYKAHome() {
                 { value: "27-162", label: "m² disponibles" },
                 { value: "6", label: "líneas de producto" },
                 { value: "4-8", label: "semanas entrega" },
-                { value: "9.999€", label: "precio módulo" }
+                { value: "12.500€", label: "precio módulo" }
               ].map((stat, i) => (
                 <div key={i} className="text-center">
                   <div className="text-3xl font-bold text-white">{stat.value}</div>
@@ -1499,7 +1499,7 @@ export default function UNYKAHome() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
-              { icon: <Euro />, title: "Precio Transparente", desc: "Desde 9.999€ por módulo. Sin sorpresas." },
+              { icon: <Euro />, title: "Precio Transparente", desc: "Desde 12.500€ por módulo. Misma calidad que una casa tradicional." },
               { icon: <Clock />, title: "Entrega Rápida", desc: "4-8 semanas. Transporte incluido península." },
               { icon: <Leaf />, title: "Sostenible", desc: "Contenedores reciclados. Materiales eco." },
               { icon: <Shield />, title: "Garantía 10 años", desc: "Estructura certificada. Cumple CTE." }
@@ -1596,7 +1596,7 @@ export default function UNYKAHome() {
             <div className="flex items-center gap-6 text-sm text-slate-400">
               <span>Contenedor 40' HC = {CONTAINER_DIMS.usableArea}m² útiles</span>
               <span>•</span>
-              <span>Desde 9.999€ por módulo</span>
+              <span>Desde 12.500€ · Calidad de vivienda tradicional</span>
               <span>•</span>
               <span>Fabricación en España</span>
             </div>

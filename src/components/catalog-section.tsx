@@ -63,7 +63,7 @@ const CATALOG_MODELS: CatalogModel[] = [
     description: "Espacio diáfano diseñado para maximizar la luz natural. Ideal para creativos y nómadas digitales.",
     roofType: "solar" as const,
     layout: "Loft Abierto",
-    basePrice: 9999,
+    basePrice: 12500,
     rooms: {
       bedroom: { name: "Zona Noche (Loft)", area: 8, features: ["Cama elevada", "Escalera de almacenaje"] },
       bathroom: { name: "Baño Completo", area: 3, features: ["Ducha", "Lavabo", "WC"] },
@@ -84,7 +84,7 @@ const CATALOG_MODELS: CatalogModel[] = [
     description: "Diseño ecológico con techo jardín. Perfecto para amantes de la naturaleza y la sostenibilidad.",
     roofType: "green" as const,
     layout: "1 Habitación",
-    basePrice: 11499,
+    basePrice: 14500,
     rooms: {
       bedroom: { name: "Dormitorio Principal", area: 7, features: ["Cama 150cm", "Armario empotrado", "Ventana a jardín"] },
       bathroom: { name: "Baño Eco", area: 3.5, features: ["Ducha lluvia", "WC bajo consumo", "Mueble bamboo"] },
@@ -105,7 +105,7 @@ const CATALOG_MODELS: CatalogModel[] = [
     description: "Optimizado para familias pequeñas. Dos mini habitaciones con soluciones inteligentes de almacenaje.",
     roofType: "inclined" as const,
     layout: "2 Mini Habitaciones",
-    basePrice: 12499,
+    basePrice: 15900,
     rooms: {
       bedroom: { name: "2 Mini Dormitorios", area: 5, features: ["Litera plegable", "Escritorio abatible", "Armario alto"] },
       bathroom: { name: "Baño Familiar", area: 3, features: ["Ducha cabina", "Lavabo doble altura", "WC suspendido"] },
@@ -126,7 +126,7 @@ const CATALOG_MODELS: CatalogModel[] = [
     description: "Fachada completamente acristalada para los que buscan conexión total con el entorno.",
     roofType: "flat" as const,
     layout: "Estudio Creativo",
-    basePrice: 10999,
+    basePrice: 13900,
     rooms: {
       bedroom: { name: "Zona Descanso", area: 6, features: ["Cama abatible mural", "Cortinas blackout", "Rincón lectura"] },
       bathroom: { name: "Baño Diseño", area: 3, features: ["Mampara fija", "Grifo termostático", "Espejo iluminado"] },
@@ -147,7 +147,7 @@ const CATALOG_MODELS: CatalogModel[] = [
     description: "Con balcón privado de 4m². La opción premium para quienes valoran el aire libre.",
     roofType: "flat" as const,
     layout: "1 Habitación Premium",
-    basePrice: 12999,
+    basePrice: 16500,
     rooms: {
       bedroom: { name: "Suite con Balcón", area: 8, features: ["Cama 160cm", "Acceso balcón", "Vestidor"] },
       bathroom: { name: "Baño Suite", area: 3.5, features: ["Bañera pequeña", "Ducha mano", "Bidet"] },
@@ -169,7 +169,7 @@ const CATALOG_MODELS: CatalogModel[] = [
     description: "Diseño universal accesible. Sin barreras, con espacios adaptados para silla de ruedas.",
     roofType: "accessible" as const,
     layout: "Accesible PMR",
-    basePrice: 11999,
+    basePrice: 14900,
     rooms: {
       bedroom: { name: "Dormitorio Accesible", area: 9, features: ["Giro 150cm silla", "Cama altura regulable", "Armario puertas correderas"] },
       bathroom: { name: "Baño PMR", area: 4, features: ["Inodoro elevado", "Barras apoyo", "Ducha a ras suelo", "Giro 150cm"] },
