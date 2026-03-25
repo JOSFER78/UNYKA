@@ -1,0 +1,181 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Configuraciones predeterminadas de casas modulares
+model HouseConfiguration {
+  id              String   @id @default(cuid())
+  name            String
+  description     String
+  containerCount  Int      // Número de contenedores
+  floors          Int      // Número de plantas
+  layout          String   // Tipo: "linear", "l-shape", "stacked", "u-shape"
+  totalArea       Float    // m² totales
+  basePrice       Float    // Precio base (€)
+  features        String   // JSON de características
+  imageUrl        String?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  orders          Order[]
+}
+
+// Clientes
+model Customer {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  name            String
+  phone           String?
+  address         String?
+  city            String?
+  postalCode      String?
+  country         String   @default("España")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  orders          Order[]
+}
+
+// Pedidos
+model Order {
+  id                    String   @id @default(cuid())
+  orderNumber           String   @unique
+  customerId            String
+  configurationId       String
+  customOptions         String?  // JSON de opciones personalizadas
+  totalPrice            Float
+  status                String   @default("pending") // pending, confirmed, production, transport, delivered
+  currentPhase          Int      @default(1)
+  estimatedDelivery     DateTime?
+  actualDelivery        DateTime?
+  deliveryAddress       String
+  deliveryCity          String
+  deliveryPostalCode    String
+  notes                 String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  
+  customer              Customer       @relation(fields: [customerId], references: [id])
+  configuration         HouseConfiguration @relation(fields: [configurationId], references: [id])
+  productionPhases      ProductionPhase[]
+  orderMaterials        OrderMaterial[]
+  transportLogs         TransportLog[]
+}
+
+// Fases de producción
+model ProductionPhase {
+  id              String   @id @default(cuid())
+  orderId         String
+  phaseNumber     Int
+  phaseName       String
+  description     String
+  status          String   @default("pending") // pending, in_progress, completed
+  robotAssigned   String?  // ID del robot asignado
+  startedAt       DateTime?
+  completedAt     DateTime?
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  order           Order    @relation(fields: [orderId], references: [id])
+}
+
+// Materiales por pedido
+model OrderMaterial {
+  id              String   @id @default(cuid())
+  orderId         String
+  materialName    String
+  quantity        Float
+  unit            String
+  unitPrice       Float
+  totalPrice      Float
+  supplier        String?
+  status          String   @default("pending") // pending, ordered, received
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  order           Order    @relation(fields: [orderId], references: [id])
+}
+
+// Catálogo de materiales
+model Material {
+  id              String   @id @default(cuid())
+  name            String
+  category        String   // insulation, electrical, plumbing, finishing, etc.
+  description     String
+  unit            String
+  unitPrice       Float
+  stockQuantity   Float    @default(0)
+  minStock        Float    @default(0)
+  supplier        String?
+  sku             String?
+  isActive        Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Robots de producción
+model Robot {
+  id              String   @id @default(cuid())
+  name            String
+  model           String   // Unitree H1, G1, Go2
+  serialNumber    String   @unique
+  status          String   @default("idle") // idle, working, maintenance, offline
+  currentTask     String?
+  capabilities    String   // JSON de capacidades
+  location        String?  // Ubicación en fábrica
+  lastMaintenance DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Registro de transporte
+model TransportLog {
+  id              String   @id @default(cuid())
+  orderId         String
+  truckId         String?
+  driverName      String?
+  containerCount  Int
+  departureTime   DateTime?
+  arrivalTime     DateTime?
+  status          String   @default("scheduled") // scheduled, in_transit, delivered
+  route           String?
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  order           Order    @relation(fields: [orderId], references: [id])
+}
+
+// Camiones de transporte
+model Truck {
+  id              String   @id @default(cuid())
+  plateNumber     String   @unique
+  capacity        Int      @default(2) // Número de contenedores que puede llevar
+  status          String   @default("available") // available, in_use, maintenance
+  driverName      String?
+  currentLocation String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// Agentes del sistema (OpenClaw-like)
+model SystemAgent {
+  id              String   @id @default(cuid())
+  name            String
+  type            String   // planner, coordinator, quality, logistics
+  status          String   @default("active")
+  currentTask     String?
+  lastActivity    DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
